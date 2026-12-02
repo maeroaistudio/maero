@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Шақыру — Maero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#4a3b22;--acc:#b8913f;--bg:#fbf6ec;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope",system-ui,sans-serif;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:#111;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.page{max-width:480px;margin:0 auto;background:var(--paper);min-height:100vh;position:relative;overflow:hidden;box-shadow:0 0 80px rgba(0,0,0,.5)}
+section{padding:80px 30px;text-align:center;position:relative}
+.orn{position:absolute;inset:0;pointer-events:none;opacity:.85;padding:18px}
+.orn svg{width:100%;height:100%}
+.k{font-size:11px;letter-spacing:.35em;text-transform:uppercase;opacity:.7}
+.serif{font-family:var(--serif)}
+.names{font-family:var(--serif);font-style:italic;font-size:64px;line-height:1;margin:26px 0}
+.names small{display:block;font-size:34px;opacity:.6;margin:6px 0}
+.line{width:50px;height:1px;background:var(--acc);margin:26px auto}
+.date{font-family:var(--serif);font-size:24px;letter-spacing:.2em}
+.big{font-family:var(--serif);font-size:20px;line-height:1.6}
+h2{font-family:var(--serif);font-weight:400;font-size:38px;font-style:italic;margin:14px 0 24px}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.scroll{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.3em;opacity:.6;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translate(-50%,8px)}}
+
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.cd div{border:1px solid color-mix(in srgb,var(--acc) 50%,transparent);border-radius:16px;padding:16px 4px}
+.cd b{font-family:var(--serif);font-size:38px;font-weight:500;display:block;line-height:1}
+.cd small{font-size:10px;letter-spacing:.15em;text-transform:uppercase;opacity:.7}
+.cal{display:inline-grid;grid-template-columns:repeat(7,34px);gap:4px;margin-top:24px;font-size:13px}
+.cal span{height:34px;display:grid;place-items:center;border-radius:50%}
+.cal .h{opacity:.5;font-size:10px;letter-spacing:.1em}
+.cal .on{background:var(--acc);color:var(--paper);font-weight:600;position:relative}
+.cal .on::after{content:"♥";position:absolute;top:-12px;right:-6px;font-size:12px;color:var(--acc)}
+
+.tl{position:relative;text-align:left;max-width:300px;margin:0 auto}
+.tl::before{content:"";position:absolute;left:62px;top:6px;bottom:6px;width:1px;background:var(--acc);opacity:.5}
+.tl div{display:flex;gap:30px;padding:14px 0;align-items:center}
+.tl b{font-family:var(--serif);font-size:24px;width:50px;font-weight:500}
+.tl span{position:relative}
+.tl span::before{content:"";position:absolute;left:-23px;top:50%;width:9px;height:9px;border-radius:50%;background:var(--paper);border:1px solid var(--acc);transform:translateY(-50%)}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 30px;border-radius:40px;border:1px solid var(--acc);font-size:12px;letter-spacing:.18em;text-transform:uppercase;transition:.3s;margin:6px}
+.btn:hover,.btn.fill{background:var(--acc);color:var(--paper)}
+
+form{display:grid;gap:14px;text-align:left;margin-top:10px}
+input,select{width:100%;padding:14px 16px;border-radius:14px;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);background:color-mix(in srgb,var(--paper) 80%,#fff);font:inherit;color:var(--ink)}
+input:focus,select:focus{outline:2px solid color-mix(in srgb,var(--acc) 40%,transparent)}
+.radio{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.radio label{border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);border-radius:14px;padding:14px;text-align:center;cursor:pointer;transition:.3s;font-size:14px}
+.radio input{display:none}
+.radio input:checked+label{background:var(--acc);color:var(--paper)}
+.thanks{display:none;font-family:var(--serif);font-size:26px;font-style:italic}
+.ok form{display:none}.ok .thanks{display:block;animation:pop .8s var(--ease)}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+
+.rv{opacity:0;transform:translateY(30px);transition:1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* envelope intro */
+#env{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--paper);transition:opacity 1s .9s,visibility 1s .9s}
+#env.open{opacity:0;visibility:hidden}
+.envelope{position:relative;width:280px;height:190px;perspective:900px}
+.envelope .body{position:absolute;inset:0;background:var(--acc);border-radius:8px;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+.envelope .body::after{content:"";position:absolute;inset:0;border-radius:8px;background:linear-gradient(to top right,transparent 49.5%,rgba(255,255,255,.18) 50%) left/50% 100% no-repeat,linear-gradient(to top left,transparent 49.5%,rgba(255,255,255,.18) 50%) right/50% 100% no-repeat}
+.envelope .flap{position:absolute;left:0;right:0;top:0;height:110px;transform-origin:top;transition:transform .9s var(--ease);z-index:3}
+.envelope .flap::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--acc) 85%,#000);clip-path:polygon(0 0,100% 0,50% 100%)}
+.envelope .body{z-index:1}
+.envelope .letter{position:absolute;left:14px;right:14px;top:14px;bottom:10px;background:var(--paper);border-radius:6px;z-index:0;transition:transform 1s .5s var(--ease),z-index 0s 1s;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:22px}
+.seal{position:absolute;left:50%;top:96px;width:52px;height:52px;margin-left:-26px;border-radius:50%;background:#8e2b2b;color:#f6e1c6;display:grid;place-items:center;z-index:4;font-family:var(--serif);font-size:22px;box-shadow:0 6px 14px rgba(0,0,0,.3);transition:.5s;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+#env.open .flap{transform:rotateX(180deg);z-index:0}
+#env.open .seal{opacity:0;transform:scale(.4)}
+#env.open .letter{transform:translateY(-120px);z-index:5}
+.tap{margin-top:40px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.7}
+
+.music{position:fixed;right:max(16px,calc(50% - 224px));bottom:20px;z-index:10;width:52px;height:52px;border-radius:50%;background:var(--acc);color:var(--paper);display:grid;place-items:center;box-shadow:0 10px 20px rgba(0,0,0,.25)}
+.music.on svg{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.petal{position:fixed;top:-20px;z-index:5;pointer-events:none;color:var(--acc);opacity:.7;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.back{position:fixed;left:16px;top:16px;z-index:10;font-size:11px;letter-spacing:.15em;background:rgba(0,0,0,.55);color:#fff;padding:9px 14px;border-radius:20px;text-decoration:none;backdrop-filter:blur(6px)}
+footer{padding:40px 20px 90px;text-align:center;font-size:12px;opacity:.7}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<a class="back" href="index.html#catalog">← MAERO</a>
+
+<div id="env">
+  <div style="text-align:center">
+    <div class="envelope" id="envBtn" role="button" tabindex="0" aria-label="Ашу">
+      <div class="body"></div><div class="flap"></div><div class="letter" id="envName"></div><div class="seal">♥</div>
+    </div>
+    <div class="tap">Жүрекшені басыңыз</div>
+  </div>
+</div>
+
+<div class="page" id="page">
+  <section class="hero">
+    <div class="orn" id="orn1"></div>
+    <div class="k" id="catLbl"></div>
+    <div class="names" id="names"></div>
+    <div class="line"></div>
+    <div class="date" id="dateTxt"></div>
+    <div class="scroll">▼</div>
+  </section>
+
+  <section class="rv">
+    <div class="k">Құрметті қонақтар!</div>
+    <p class="big" style="margin-top:22px">Құрметті ағайын-туыс, бауырлар, құда-жекжат, нағашы-жиен, құрбы-құрдас, дос-жарандар, әріптестер, көршілер!</p>
+    <div class="line"></div>
+    <p class="big" id="mainText"></p>
+    <p style="margin-top:22px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;opacity:.7">Той иелері:</p>
+    <p class="serif" style="font-size:28px;font-style:italic;margin-top:6px" id="hosts"></p>
+  </section>
+
+  <section class="rv">
+    <div class="k">Тойға дейін</div>
+    <h2>қалды</h2>
+    <div class="cd"><div><b id="dd">0</b><small>күн</small></div><div><b id="hh">0</b><small>сағат</small></div><div><b id="mm">0</b><small>минут</small></div><div><b id="ss">0</b><small>секунд</small></div></div>
+    <div class="cal" id="cal"></div>
+  </section>
+
+  <section class="rv">
+    <div class="k">Бағдарлама</div>
+    <h2>Той кеші</h2>
+    <div class="tl"><div><b>18:30</b><span>Қонақтардың жиналуы</span></div><div><b>19:00</b><span>Беташар</span></div><div><b>20:00</b><span>Тойдың басталуы</span></div><div><b>23:00</b><span>Той торты</span></div></div>
+  </section>
+
+  <section class="rv">
+    <div class="k">Мекенжай</div>
+    <h2>«Life Garden» салтанат сарайы</h2>
+    <p class="big">Шымкент қаласы,<br>Темірлан тас жолы, 175/1</p>
+    <div style="margin-top:26px">
+      <a class="btn fill" target="_blank" rel="noopener" href="https://2gis.kz/shymkent/search/Темирлановское%20шоссе%20175">2GIS</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Шымкент+Темирлановское+шоссе+175">Google Maps</a>
+    </div>
+  </section>
+
+  <section class="rv" id="rsvp">
+    <div class="k">Жауап беріңіз</div>
+    <h2>Келесіз бе?</h2>
+    <form id="rf">
+      <input id="gName" placeholder="Аты-жөніңіз" required>
+      <div class="radio">
+        <input type="radio" name="go" id="g1" value="yes" checked><label for="g1">Иә, келемін</label>
+        <input type="radio" name="go" id="g2" value="no"><label for="g2">Келе алмаймын</label>
+      </div>
+      <select id="gCount"><option value="1">1 адам</option><option value="2">2 адам (жұбыммен)</option><option value="3">3 адам</option><option value="4">4 адам</option></select>
+      <button class="btn fill" type="submit" style="justify-content:center;margin:6px 0 0">Жіберу</button>
+    </form>
+    <div class="thanks" id="thx">Рақмет! Жауабыңыз қабылданды ♥</div>
+  </section>
+
+  <footer>Сайт-шақыру — <a href="index.html">MAERO</a><br><span id="ft"></span></footer>
+</div>
+
+<button class="music" id="music" aria-label="Музыка"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 17V4l11-2v13"/><circle cx="5.5" cy="17" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></button>
+
+<script src="data.js"></script>
+<script>
+(() => {
+const $=s=>document.querySelector(s);
+const id=new URLSearchParams(location.search).get("d");
+const d=DESIGNS.find(x=>x.id===id)||DESIGNS[0], c=CATEGORIES.find(x=>x.id===d.cat), t=d.theme;
+document.title=`${c.kz} · Дизайн №${d.num} — Maero`;
+
+/* theme */
+const paper=t.bg.match(/#[0-9a-f]{3,6}/gi)[0];
+const r=document.documentElement.style; r.setProperty("--ink",t.ink); r.setProperty("--acc",t.accent); r.setProperty("--paper",paper);
+$("#page").style.background=t.bg; $("#env").style.background=t.bg; document.body.style.color=t.ink;
+$("#orn1").innerHTML=ornamentSVG(t.orn,t.accent);
+
+/* content */
+const nm=c.names.length>1?`${c.names[0]}<small>&amp;</small>${c.names[1]}`:c.names[0];
+$("#names").innerHTML=nm; $("#envName").innerHTML=c.names.join(" & ");
+$("#catLbl").textContent=c.kz; $("#mainText").textContent=c.text; $("#hosts").textContent=c.hosts;
+$("#ft").textContent=MAERO.phoneLabel;
+
+/* date: 60 days ahead, 19:00 */
+const ev=new Date(); ev.setDate(ev.getDate()+60); ev.setHours(19,0,0,0);
+const months=["қаңтар","ақпан","наурыз","сәуір","мамыр","маусым","шілде","тамыз","қыркүйек","қазан","қараша","желтоқсан"];
+$("#dateTxt").textContent=`${ev.getDate()} ${months[ev.getMonth()]} ${ev.getFullYear()} · 19:00`;
+const p=n=>String(n).padStart(2,"0");
+function tick(){const s=Math.max(0,(ev-Date.now())/1000|0);$("#dd").textContent=s/86400|0;$("#hh").textContent=p(s%86400/3600|0);$("#mm").textContent=p(s%3600/60|0);$("#ss").textContent=p(s%60)}
+tick(); setInterval(tick,1000);
+
+/* calendar */
+const first=new Date(ev.getFullYear(),ev.getMonth(),1), days=new Date(ev.getFullYear(),ev.getMonth()+1,0).getDate(), off=(first.getDay()+6)%7;
+$("#cal").innerHTML=["Дс","Сс","Ср","Бс","Жм","Сб","Жс"].map(x=>`<span class="h">${x}</span>`).join("")+"<span></span>".repeat(off)+
+  Array.from({length:days},(_,i)=>`<span class="${i+1===ev.getDate()?"on":""}">${i+1}</span>`).join("");
+
+/* envelope */
+function open(){ $("#env").classList.add("open"); petals(); }
+$("#envBtn").onclick=open; $("#envBtn").onkeydown=e=>{if(e.key==="Enter"||e.key===" ")open()};
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+/* petals */
+function petals(){ for(let i=0;i<26;i++) setTimeout(()=>{const el=document.createElement("div");el.className="petal";el.textContent=["❦","✦","❀","♥"][i%4];
+  el.style.left=Math.random()*100+"vw";el.style.fontSize=10+Math.random()*16+"px";el.style.animationDuration=4+Math.random()*4+"s";document.body.appendChild(el);setTimeout(()=>el.remove(),9000)},i*140) }
+
+/* music: soft generated chime melody (no audio files needed) */
+let ac, playing=false, timer;
+const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5];
+function chime(f,t0){const o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.12,t0+.02);g.gain.exponentialRampToValueAtTime(.001,t0+1.6);o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+1.7)}
+function loop(){let t0=ac.currentTime+.05;notes.forEach((f,i)=>chime(f,t0+i*.45));timer=setTimeout(loop,notes.length*450)}
+$("#music").onclick=()=>{ ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  playing=!playing; $("#music").classList.toggle("on",playing); if(playing){ac.resume();loop()}else{clearTimeout(timer);ac.suspend()} };
+
+/* RSVP: save locally + send to host via WhatsApp */
+const key="maero-rsvp-"+d.id;
+if(localStorage.getItem(key)) $("#rsvp").classList.add("ok");
+$("#rf").onsubmit=e=>{e.preventDefault();const name=$("#gName").value.trim();if(!name)return;
+  const go=document.querySelector("[name=go]:checked").value, n=$("#gCount").value;
+  localStorage.setItem(key,JSON.stringify({name,go,n,at:Date.now()}));
+  $("#rsvp").classList.add("ok"); if(go==="yes") petals();
+  const msg=`${c.kz} — жауап:\n${name}\n${go==="yes"?`✅ Келеді (${n} адам)`:"❌ Келе алмайды"}`;
+  window.open(`https://wa.me/${MAERO.whatsapp}?text=${encodeURIComponent(msg)}`,"_blank");
+};
+})();
+</script>
+</body>
+</html>
